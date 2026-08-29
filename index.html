@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Quel tissu de mariée êtes-vous ? — Manon Mendes</title>
+<meta name="description" content="Soie, crêpe, tulle, mikado ou mousseline ? Répondez à 8 questions et découvrez quel tissu de mariée vous ressemble vraiment. Par Manon Mendes, créatrice à Caen."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FAF7F2;--linen:#F0EAE0;--sand:#D9CEBC;--taupe:#9E8E78;
+  --charcoal:#2C2620;--blush:#C9A98A;--accent:#8B5E3C;--deep:#1a120d;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cream);color:var(--charcoal);
+  font-family:var(--sans);font-weight:300;
+  -webkit-font-smoothing:antialiased;min-height:100vh;
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:3rem 2rem;
+  background:var(--deep);position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 50% at 50% 40%,rgba(201,169,138,.18) 0%,transparent 65%);
+}
+.hero-deco{
+  position:absolute;font-family:var(--serif);
+  font-size:40vw;font-weight:300;line-height:1;
+  color:rgba(201,169,138,.04);pointer-events:none;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  white-space:nowrap;
+}
+.hero-content{position:relative;z-index:1;max-width:600px;}
+.hero-tag{
+  display:inline-block;font-size:.7rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--blush);margin-bottom:1.5rem;
+}
+.hero h1{
+  font-family:var(--serif);font-size:clamp(2.4rem,6vw,4rem);
+  font-weight:300;line-height:1.1;color:var(--cream);margin-bottom:1.2rem;
+}
+.hero h1 em{font-style:italic;color:var(--blush);}
+.hero-sub{
+  font-size:1rem;line-height:1.75;
+  color:rgba(250,247,242,.6);max-width:420px;margin:0 auto 2.5rem;
+}
+.btn-start{
+  display:inline-block;padding:1rem 3rem;
+  background:var(--blush);color:var(--cream);
+  font-family:var(--sans);font-size:.78rem;
+  letter-spacing:.2em;text-transform:uppercase;
+  border:none;cursor:pointer;transition:background .2s,transform .2s;
+  font-weight:400;
+}
+.btn-start:hover{background:var(--accent);transform:translateY(-2px);}
+.hero-note{
+  margin-top:1.5rem;font-size:.72rem;
+  letter-spacing:.1em;color:rgba(250,247,242,.25);
+  text-transform:uppercase;
+}
+
+/* QUIZ WRAPPER */
+.quiz-wrapper{
+  display:none;min-height:100vh;
+  background:var(--cream);
+}
+
+/* PROGRESS */
+.progress-bar-wrap{
+  position:sticky;top:0;z-index:50;
+  background:var(--cream);border-bottom:1px solid var(--sand);
+  padding:.8rem 2rem;display:flex;align-items:center;gap:1.2rem;
+}
+.progress-track{
+  flex:1;height:2px;background:var(--sand);border-radius:2px;overflow:hidden;
+}
+.progress-fill{
+  height:100%;background:linear-gradient(90deg,var(--blush),var(--accent));
+  border-radius:2px;transition:width .4s ease;width:0%;
+}
+.progress-label{
+  font-size:.72rem;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--taupe);white-space:nowrap;
+}
+
+/* QUESTION CARD */
+.question-section{
+  max-width:680px;margin:0 auto;
+  padding:4rem 2rem 6rem;
+}
+.q-num{
+  font-family:var(--serif);font-size:4rem;font-weight:300;
+  color:var(--sand);line-height:1;margin-bottom:.5rem;
+}
+.q-text{
+  font-family:var(--serif);font-size:clamp(1.5rem,3vw,2rem);
+  font-weight:300;line-height:1.25;color:var(--charcoal);
+  margin-bottom:2rem;
+}
+.q-text em{font-style:italic;color:var(--accent);}
+
+/* OPTIONS */
+.options{display:grid;gap:.9rem;}
+.option{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:1.1rem 1.4rem;
+  border:1px solid var(--sand);
+  background:white;cursor:pointer;
+  transition:border-color .2s,background .2s,transform .15s;
+  text-align:left;width:100%;font-family:var(--sans);
+}
+.option:hover{
+  border-color:var(--blush);background:rgba(201,169,138,.05);
+  transform:translateX(4px);
+}
+.option.selected{
+  border-color:var(--accent);background:rgba(139,94,60,.06);
+}
+.option-letter{
+  font-family:var(--serif);font-size:1.2rem;font-weight:400;
+  color:var(--blush);flex-shrink:0;line-height:1.3;min-width:1.2rem;
+}
+.option-text{
+  font-size:.95rem;line-height:1.65;color:var(--charcoal);font-weight:300;
+}
+
+/* NAV */
+.q-nav{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-top:2.5rem;
+}
+.btn-nav{
+  padding:.8rem 2rem;border:1px solid var(--sand);
+  background:transparent;cursor:pointer;
+  font-family:var(--sans);font-size:.75rem;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:var(--taupe);transition:all .2s;
+}
+.btn-nav:hover{border-color:var(--blush);color:var(--accent);}
+.btn-nav:disabled{opacity:.3;cursor:default;}
+.btn-next{
+  background:var(--charcoal);color:var(--cream);
+  border-color:var(--charcoal);
+}
+.btn-next:hover{background:var(--accent);border-color:var(--accent);color:var(--cream);}
+.btn-next:disabled{background:var(--sand);border-color:var(--sand);color:var(--cream);}
+
+/* RESULT */
+.result-section{display:none;min-height:100vh;}
+.result-hero{
+  padding:5rem 2rem 4rem;text-align:center;
+  position:relative;overflow:hidden;
+}
+.result-reveal{
+  font-size:.75rem;letter-spacing:.25em;
+  text-transform:uppercase;color:var(--blush);
+  margin-bottom:1rem;
+}
+.result-tissu{
+  font-family:var(--serif);font-size:clamp(3rem,8vw,5.5rem);
+  font-weight:300;line-height:1;margin-bottom:1.5rem;
+}
+.result-tagline{
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(1.1rem,2.5vw,1.5rem);
+  font-weight:300;line-height:1.4;
+  max-width:500px;margin:0 auto 2rem;
+}
+.result-body{max-width:560px;margin:0 auto;}
+.result-desc{
+  font-size:1rem;line-height:1.85;
+  margin-bottom:1.5rem;
+}
+.result-traits{
+  display:flex;flex-wrap:wrap;gap:.6rem;
+  justify-content:center;margin:1.5rem 0 2rem;
+}
+.trait{
+  padding:.4rem 1rem;border:1px solid;
+  font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;
+}
+.result-manon{
+  padding:2rem;border:1px solid var(--sand);
+  margin:2rem 0;text-align:left;position:relative;
+}
+.result-manon::before{
+  content:'✦';position:absolute;top:-.8rem;left:50%;
+  transform:translateX(-50%);background:var(--cream);
+  padding:0 .8rem;color:var(--blush);font-size:.9rem;
+}
+.result-manon p{
+  font-family:var(--serif);font-style:italic;
+  font-size:1.1rem;line-height:1.65;text-align:center;
+}
+.result-cta{
+  padding:3rem 2rem;text-align:center;
+  background:var(--charcoal);
+}
+.result-cta h2{
+  font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.2rem);
+  font-weight:300;color:var(--cream);margin-bottom:.8rem;
+}
+.result-cta h2 em{font-style:italic;color:var(--blush);}
+.result-cta p{
+  color:rgba(250,247,242,.55);font-size:.9rem;
+  max-width:380px;margin:0 auto 1.8rem;line-height:1.7;
+}
+.btn-rdv{
+  display:inline-block;padding:.95rem 2.8rem;
+  background:var(--blush);color:var(--cream);
+  font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;
+  text-decoration:none;border:none;cursor:pointer;
+  transition:background .2s,transform .2s;font-family:var(--sans);
+}
+.btn-rdv:hover{background:var(--accent);transform:translateY(-2px);}
+.btn-retry{
+  display:inline-block;margin-top:1.2rem;
+  font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(250,247,242,.35);cursor:pointer;
+  background:none;border:none;font-family:var(--sans);
+  text-decoration:underline;text-underline-offset:3px;
+}
+.btn-retry:hover{color:var(--blush);}
+
+/* SHARE */
+.share-row{
+  display:flex;gap:.8rem;justify-content:center;
+  margin:1.5rem 0 0;flex-wrap:wrap;
+}
+.share-btn{
+  padding:.6rem 1.4rem;border:1px solid var(--sand);
+  background:transparent;font-size:.72rem;letter-spacing:.12em;
+  text-transform:uppercase;cursor:pointer;color:var(--taupe);
+  font-family:var(--sans);transition:all .2s;
+}
+.share-btn:hover{border-color:var(--blush);color:var(--accent);}
+
+/* ANIM */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeUp .5s ease both;}
+
+@media(max-width:600px){
+  .progress-bar-wrap{padding:.7rem 1rem;}
+  .question-section{padding:2.5rem 1.2rem 5rem;}
+  .q-nav{flex-direction:column;gap:.8rem;}
+  .btn-nav,.btn-next{width:100%;text-align:center;}
+  .result-hero{padding:3.5rem 1.2rem 3rem;}
+  .result-cta{padding:2.5rem 1.2rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="heroSection">
+  <div class="hero-deco">✦</div>
+  <div class="hero-content">
+    <span class="hero-tag">Le quiz Manon Mendes</span>
+    <h1>Quel tissu de mariée<br><em>êtes-vous vraiment ?</em></h1>
+    <p class="hero-sub">Soie, crêpe, tulle, mikado ou mousseline — il y en a un qui vous ressemble exactement. 8 questions pour le découvrir.</p>
+    <button class="btn-start" onclick="startQuiz()">Commencer le quiz →</button>
+    <p class="hero-note">2 minutes · Résultat immédiat · Par Manon Mendes</p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<div class="quiz-wrapper" id="quizWrapper">
+
+  <div class="progress-bar-wrap">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <span class="progress-label" id="progressLabel">1 / 8</span>
+  </div>
+
+  <div class="question-section" id="questionSection"></div>
+
+</div>
+
+<!-- RESULT -->
+<section class="result-section" id="resultSection"></section>
+
+<script>
+const questions = [
+  {
+    text: "Comment il vous a demandée <em>en mariage</em> ?",
+    options: [
+      {text:"En tête-à-tête, dans un endroit qui n'appartient qu'à nous. Rien de spectaculaire — juste nous deux.", t:"crêpe"},
+      {text:"Une mise en scène entourée de tous nos proches. J'ai pleuré, tout le monde a pleuré.", t:"tulle"},
+      {text:"Au détour d'un moment banal qui est devenu magique sans qu'on le cherche.", t:"mousseline"},
+      {text:"Il avait tout planifié dans les moindres détails. C'était parfait — je le connais trop bien.", t:"mikado"},
+      {text:"C'était poétique, inattendu, comme sorti d'un film.", t:"soie"},
+    ]
+  },
+  {
+    text: "Votre bague de fiançailles, c'est...",
+    options: [
+      {text:"Un solitaire sobre et intemporel. Rien de trop.", t:"crêpe"},
+      {text:"Quelque chose de joyeux et d'un peu audacieux — avec de la couleur ou un design inattendu.", t:"tulle"},
+      {text:"Une bague ancienne, héritée ou chinée — avec une histoire dedans.", t:"mousseline"},
+      {text:"Exactement ce que j'avais montré il y a six mois sur Pinterest. Il a retenu.", t:"mikado"},
+      {text:"Un diamant taille coussin ou poire, monture fine. Indémodable et précieux.", t:"soie"},
+    ]
+  },
+  {
+    text: "Dans la préparation du mariage, vous êtes plutôt...",
+    options: [
+      {text:"Celle qui dit non à la moitié des idées pour garder quelque chose d'épuré et cohérent.", t:"crêpe"},
+      {text:"Celle qui a des idées pour tout — la déco, le menu, la playlist, les faire-parts.", t:"tulle"},
+      {text:"Celle qui délègue avec confiance. L'ambiance compte plus que les détails.", t:"mousseline"},
+      {text:"Celle qui a un tableau Excel avec des onglets par prestataire. Et un planning au jour près.", t:"mikado"},
+      {text:"Celle qui passe des heures sur Pinterest à construire une planche d'inspiration parfaite.", t:"soie"},
+    ]
+  },
+  {
+    text: "Quand vous imaginez votre <em>entrée</em>, vous vous voyez...",
+    options: [
+      {text:"Marcher lentement, sereinement, les yeux dans les siens. Rien d'autre ne compte.", t:"crêpe"},
+      {text:"Arriver sur une musique qui fait lever tout le monde — et danser un peu si l'envie vient.", t:"tulle"},
+      {text:"Flotter plus que marcher — légère, présente, comme dans un rêve éveillé.", t:"mousseline"},
+      {text:"Entrer avec une posture parfaite, une robe qui se tient et un timing millimétré.", t:"mikado"},
+      {text:"Avancer avec grâce, sentir les regards, et savoir que ce moment sera dans toutes les mémoires.", t:"soie"},
+    ]
+  },
+  {
+    text: "La photo de mariage dont vous <em>rêvez</em>, c'est...",
+    options: [
+      {text:"Un portrait simple, juste nous deux, dans une lumière naturelle parfaite.", t:"crêpe"},
+      {text:"Une photo de groupe où tout le monde rit aux éclats — le chaos joyeux.", t:"tulle"},
+      {text:"Une photo volée, en mouvement, dans la lumière dorée de fin de journée.", t:"mousseline"},
+      {text:"Une photo construite, mise en scène, qui ressemble à une couverture de magazine.", t:"mikado"},
+      {text:"Un gros plan sur un détail — la main, la robe, le regard — qui dit tout sans rien montrer.", t:"soie"},
+    ]
+  },
+  {
+    text: "Votre lieu de mariage idéal ?",
+    options: [
+      {text:"Un château ou un manoir sobre, sans fioritures — juste la pierre et la lumière.", t:"crêpe"},
+      {text:"Une grande grange décorée de partout — guirlandes, fleurs, lumières chaudes.", t:"tulle"},
+      {text:"En plein air, dans un jardin ou un domaine viticole, à la merci du ciel.", t:"mousseline"},
+      {text:"Un lieu d'exception privatisé, exclusif, impeccablement arrangé.", t:"mikado"},
+      {text:"Un hôtel particulier ou une villa avec vue — discret et somptueux.", t:"soie"},
+    ]
+  },
+  {
+    text: "Au bout de l'allée, quand il vous voit pour la <em>première fois</em>...",
+    options: [
+      {text:"Je veux qu'il comprenne, sans un mot, que c'est exactement moi.", t:"crêpe"},
+      {text:"Je veux qu'il soit incapable de retenir ses larmes — et que tout le monde le voie.", t:"tulle"},
+      {text:"Je veux juste qu'on se retrouve. Tout le reste disparaît.", t:"mousseline"},
+      {text:"Je veux qu'il reste sans voix — et qu'il sache que j'ai tout pensé pour ce moment.", t:"mikado"},
+      {text:"Je veux ce regard qu'on ne peut pas feindre — et qu'on me le raconte encore dans dix ans.", t:"soie"},
+    ]
+  },
+  {
+    text: "Dans vos vœux, il y a forcément une phrase qui ressemble à ça :",
+    options: [
+      {text:'"Je t\'aime pour ce que tu es, pas pour ce que tu montres."', t:"crêpe"},
+      {text:'"Avec toi, la vie est une fête que je ne veux pas quitter."', t:"tulle"},
+      {text:'"Tu m\'as appris à vivre sans chercher à tout contrôler."', t:"mousseline"},
+      {text:'"J\'ai tout construit pour nous — et je n\'ai pas fini."', t:"mikado"},
+      {text:'"Il y a des amours qu\'on ne choisit pas vraiment. On les reconnaît."', t:"soie"},
+    ]
+  }
+];
+
+const results = {
+  soie:{
+    name:"La Soie",
+    emoji:"🤍",
+    tagline:"Vous n'avez pas besoin de briller — vous rayonnez.",
+    color:"#1E1710",
+    textColor:"#FAF7F2",
+    accentColor:"#C9A98A",
+    traits:["Sensible","Intuitive","Lumineuse","Profonde"],
+    desc1:"Il y a chez vous quelque chose d'indéfinissable — une présence douce et magnétique qui n'a jamais eu besoin de se justifier. Vous ressentez tout intensément, vous percevez ce que les autres ne voient pas, et vous avez un sens du beau qui s'est affiné avec les années sans que vous vous en rendiez vraiment compte.",
+    desc2:"La soie, c'est votre tissu parce qu'elle est comme vous : elle ne cherche pas à impressionner. Elle est simplement d'une qualité qui se voit, qui se sent, qui se souvient. Elle réagit à votre corps, à votre chaleur, à votre façon de bouger — comme si elle avait été pensée pour vous depuis toujours.",
+    manon:"Je travaille la soie différemment pour chaque mariée. Parce qu'elle est vivante — elle mérite qu'on l'écoute autant qu'on l'écoute vous."
+  },
+  crêpe:{
+    name:"Le Crêpe",
+    emoji:"🖤",
+    tagline:"Votre élégance, c'est votre certitude.",
+    color:"#FAF7F2",
+    textColor:"#2C2620",
+    accentColor:"#8B5E3C",
+    traits:["Déterminée","Sophistiquée","Indépendante","Essentielle"],
+    desc1:"Vous n'avez jamais eu besoin de beaucoup de mots pour vous faire comprendre. Vous savez ce que vous voulez, vous savez qui vous êtes, et vous n'avez ni le temps ni l'envie de vous en justifier. Il y a dans votre façon d'être une économie de gestes, une précision tranquille qui force naturellement le respect.",
+    desc2:"Le crêpe vous ressemble parce qu'il est mat, dense, d'une sophistication que l'on ne comprend vraiment qu'en le touchant. Pas de reflets, pas d'effets — juste une tombée parfaite et une présence qui n'a pas besoin de s'expliquer. La robe la plus simple peut être la plus puissante. Vous le savez mieux que personne.",
+    manon:"Les femmes crêpe sont mes préférées à habiller — parce qu'elles me font confiance. Et cette confiance-là, je la prends très au sérieux."
+  },
+  tulle:{
+    name:"Le Tulle",
+    emoji:"✨",
+    tagline:"Vous êtes la fête — pas juste la mariée.",
+    color:"#1a1a2e",
+    textColor:"#FAF7F2",
+    accentColor:"#C9A98A",
+    traits:["Joyeuse","Généreuse","Libre","Magnétique"],
+    desc1:"Votre présence illumine les pièces sans que vous fassiez quoi que ce soit pour ça. Vous êtes la personne autour de laquelle les gens gravitent naturellement — pas par calcul, mais parce que vous avez ce don rare de rendre les autres heureux d'être là. Votre mariage, c'est vous — et il va être inoubliable.",
+    desc2:"Le tulle, c'est votre tissu parce qu'il est comme vous : léger en apparence, mais incroyablement présent. Un tulle bien travaillé ne fait pas carnaval — il coupe le souffle. Il y a une joie dans son mouvement, une générosité dans son volume qui vous ressemblent complètement.",
+    manon:"Quand une femme tulle entre dans mon atelier, je sais que la création va être joyeuse. Et les meilleures robes naissent dans la joie."
+  },
+  mikado:{
+    name:"Le Mikado",
+    emoji:"💫",
+    tagline:"Vous ne vous mariez pas — vous réalisez une œuvre.",
+    color:"#F5EDE0",
+    textColor:"#2C2620",
+    accentColor:"#8B5E3C",
+    traits:["Précise","Déterminée","Visionnaire","Exigeante"],
+    desc1:"Vous êtes la personne qui transforme les rêves en plans d'action. Vous avez une vision claire de ce que vous voulez, les moyens de l'atteindre, et l'exigence de ne pas vous satisfaire de moins que ça. Votre mariage sera exactement comme vous l'avez imaginé — parce que vous aurez tout anticipé.",
+    desc2:"Le mikado est votre tissu parce qu'il est, comme vous, d'une solidité élégante. Dense et d'un lustre subtil, il crée des volumes qui gardent leur forme toute la journée, de la cérémonie au dernier slow. Il ne plie pas, il ne fléchit pas — il tient. Exactement comme vous.",
+    manon:"Les femmes mikado me challengent — et j'adore ça. Chaque détail doit être parfait. C'est la robe la plus exigeante à créer. Et la plus gratifiante."
+  },
+  mousseline:{
+    name:"La Mousseline",
+    emoji:"🌿",
+    tagline:"Vous êtes libre — et votre robe le sera aussi.",
+    color:"#0d1a0d",
+    textColor:"#FAF7F2",
+    accentColor:"#a8c5a0",
+    traits:["Libre","Authentique","Intuitive","Présente"],
+    desc1:"Vous vivez dans le moment présent avec une facilité qui fascine ceux qui vous entourent. Vous n'avez pas besoin de contrôler pour vous sentir en sécurité — vous faites confiance à la vie, aux gens, à votre instinct. Il y a dans votre façon d'être une légèreté qui n'est pas superficialité, mais sagesse.",
+    desc2:"La mousseline est votre tissu parce qu'elle est, comme vous, aérienne et refusant toute contrainte. Elle ne structure rien et n'en a aucune envie. Elle accompagne vos mouvements plutôt que de les diriger, vole avec le vent plutôt que de lutter contre lui. Votre robe devrait être aussi libre que vous.",
+    manon:"Créer une robe mousseline, c'est apprendre à lâcher prise — à laisser le tissu aller là où il veut aller. C'est la leçon que certaines mariées m'apprennent."
+  }
+};
+
+let scores = {soie:0,crêpe:0,tulle:0,mikado:0,mousseline:0};
+let answers = new Array(questions.length).fill(null);
+let current = 0;
+
+function startQuiz(){
+  document.getElementById('heroSection').style.display='none';
+  document.getElementById('quizWrapper').style.display='block';
+  renderQuestion();
+  window.scrollTo(0,0);
+}
+
+function renderQuestion(){
+  const q = questions[current];
+  const pct = ((current)/questions.length*100);
+  document.getElementById('progressFill').style.width = pct+'%';
+  document.getElementById('progressLabel').textContent = (current+1)+' / '+questions.length;
+
+  const letters = ['A','B','C','D','E'];
+  let opts = q.options.map((o,i)=>`
+    <button class="option${answers[current]===i?' selected':''}" onclick="selectOption(${i})">
+      <span class="option-letter">${letters[i]}</span>
+      <span class="option-text">${o.text}</span>
+    </button>
+  `).join('');
+
+  document.getElementById('questionSection').innerHTML = `
+    <div class="fade-in">
+      <div class="q-num">0${current+1}</div>
+      <p class="q-text">${q.text}</p>
+      <div class="options">${opts}</div>
+      <div class="q-nav">
+        <button class="btn-nav" onclick="prevQ()" ${current===0?'disabled':''}>← Précédente</button>
+        <span style="font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--taupe);">Cliquez une réponse pour continuer</span>
+      </div>
+    </div>
+  `;
+}
+
+function selectOption(idx){
+  answers[current] = idx;
+  renderQuestion();
+  setTimeout(()=>{
+    if(current===questions.length-1){showResult();return;}
+    current++;
+    renderQuestion();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }, 420);
+}
+
+function prevQ(){
+  if(current===0) return;
+  current--;
+  renderQuestion();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showResult(){
+  scores = {soie:0,crêpe:0,tulle:0,mikado:0,mousseline:0};
+  answers.forEach((ans,qi)=>{
+    if(ans!==null) scores[questions[qi].options[ans].t]++;
+  });
+  const winner = Object.entries(scores).sort((a,b)=>b[1]-a[1])[0][0];
+  const r = results[winner];
+
+  document.getElementById('quizWrapper').style.display='none';
+  const rs = document.getElementById('resultSection');
+  rs.style.display='block';
+
+  const traitHTML = r.traits.map(t=>`
+    <span class="trait" style="border-color:${r.accentColor};color:${r.accentColor};">${t}</span>
+  `).join('');
+
+  rs.innerHTML = `
+    <div class="result-hero fade-in" style="background:${r.color};">
+      <p class="result-reveal" style="color:${r.accentColor};">Votre tissu de mariée, c'est...</p>
+      <p class="result-tissu" style="color:${r.textColor};">${r.name}</p>
+      <p class="result-tagline" style="color:${r.accentColor};">${r.tagline}</p>
+      <div class="result-traits">${traitHTML}</div>
+    </div>
+    <div style="background:${r.color};padding:0 2rem 4rem;">
+      <div class="result-body fade-in">
+        <p class="result-desc" style="color:${r.textColor};">${r.desc1}</p>
+        <p class="result-desc" style="color:${r.textColor};">${r.desc2}</p>
+        <div class="result-manon" style="border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.04);">
+          <p style="color:${r.accentColor};">"${r.manon}"</p>
+          <p style="font-family:var(--sans);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(250,247,242,.35);text-align:center;margin-top:.8rem;">— Manon Mendes</p>
+        </div>
+        <div class="share-row">
+          <button class="share-btn" style="border-color:rgba(255,255,255,.2);color:rgba(250,247,242,.6);" onclick="copyResult('${r.name}','${r.tagline}')">📋 Copier mon résultat</button>
+          <a class="share-btn" style="border-color:rgba(255,255,255,.2);color:rgba(250,247,242,.6);text-decoration:none;" href="https://www.instagram.com/manon.mendes_wedding_officiel" target="_blank">📸 Taguer Manon en story</a>
+        </div>
+        <p style="font-size:.68rem;color:rgba(250,247,242,.25);text-align:center;margin-top:.8rem;line-height:1.6;">Faites une capture d'écran de votre résultat<br>et partagez-la en story en nous taguant 🤍</p>
+      </div>
+    </div>
+    <div class="result-cta">
+      <h2>Votre tissu, <em>votre robe</em></h2>
+      <p>Venez le toucher en vrai — dans l'atelier, ensemble, pour que votre robe commence à exister.</p>
+      <a href="https://calendly.com/manonmendeswedding/premier-contact-robe-de-mariee" class="btn-rdv">Réserver mon rendez-vous gratuit</a>
+      <br>
+      <button class="btn-retry" onclick="retryQuiz()">Refaire le quiz</button>
+    </div>
+  `;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function copyResult(tissu, tagline){
+  const txt = `Je suis "${tissu}" ✨ "${tagline}" — Découvrez quel tissu de mariée vous êtes sur manonmendes.com 🤍 @manon.mendes_wedding_officiel`;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>{
+      alert('Résultat copié ! ✅\nCollez-le directement dans votre story Instagram 🤍');
+    }).catch(()=> fallbackCopy(txt));
+  } else {
+    fallbackCopy(txt);
+  }
+}
+
+function fallbackCopy(txt){
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);
+  ta.focus();ta.select();
+  try{
+    document.execCommand('copy');
+    alert('Résultat copié ! ✅\nCollez-le directement dans votre story Instagram 🤍');
+  } catch(e){
+    alert('Votre résultat :\n\n'+txt+'\n\nCopiez ce texte et partagez-le en story !');
+  }
+  document.body.removeChild(ta);
+}
+
+function retryQuiz(){
+  scores={soie:0,crêpe:0,tulle:0,mikado:0,mousseline:0};
+  answers=new Array(questions.length).fill(null);
+  current=0;
+  document.getElementById('resultSection').style.display='none';
+  document.getElementById('quizWrapper').style.display='block';
+  renderQuestion();
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
